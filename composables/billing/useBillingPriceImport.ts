@@ -1,3 +1,4 @@
+import { isImportCatalogUnavailable } from './importError'
 import { resolveImportSelection } from './importSelection'
 import { scopeImportMatches } from './importMatches'
 import { billingImportApplySupportError, createBillingImportIdempotencyKey, billingImportStorageKey, isDefinitiveBillingImportFailure, readBillingImportPending, validateBillingImportResult, writeBillingImportPending, type BillingImportPendingApply } from '~/composables/billingImport'
@@ -318,7 +319,7 @@ async function previewPrices(updates = false, preferredSelection?: string[]) {
   } catch (cause: any) {
     if (!disposed && session === sessionVersion && !controller.signal.aborted && version === inputVersion) {
       if ([404, 405, 501].includes(cause?.statusCode)) importUnavailable.value = true
-      else error.value = cause?.message || t('billing.import.err.preview')
+      else error.value = isImportCatalogUnavailable(cause) ? t('billing.import.err.catalog') : cause?.message || t('billing.import.err.preview')
     }
   } finally {
     if (!disposed && session === sessionVersion && previewController === controller) {

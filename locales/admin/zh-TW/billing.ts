@@ -401,6 +401,7 @@ export default {
   'billing.import.err.rowMultiplier': '列倍率需要不重複的非空鍵值與正數值。',
   'billing.import.err.override': '每個比對覆寫都必須指定不重複的請求目標，以及目錄供應商/模型。',
   'billing.import.err.preview': '無法預覽模型價格。',
+  'billing.import.err.catalog': '無法載入價格目錄，請稍後重試。',
   'billing.import.err.initializing': '匯入復原仍在初始化中。請稍候再套用價格。',
   'billing.import.err.saveRecovery': '無法儲存復原請求。未傳送任何內容；套用前請啟用工作階段儲存空間。',
   'billing.import.err.clearRecovery': '無法清除已儲存的復原請求，已保留該請求。',

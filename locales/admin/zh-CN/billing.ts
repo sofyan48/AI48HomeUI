@@ -401,6 +401,7 @@ export default {
   'billing.import.err.rowMultiplier': '行倍率需要互不相同的非空键和正数值。',
   'billing.import.err.override': '每个匹配覆盖必须指定唯一的请求目标和目录提供商/模型。',
   'billing.import.err.preview': '无法预览模型价格。',
+  'billing.import.err.catalog': '无法加载价格目录，请稍后重试。',
   'billing.import.err.initializing': '导入恢复仍在初始化。请稍候再应用价格。',
   'billing.import.err.saveRecovery': '无法保存恢复请求。未发送任何内容；请先启用会话存储再应用。',
   'billing.import.err.clearRecovery': '无法清除已保存的恢复请求，已予以保留。',
