@@ -59,7 +59,7 @@ export interface ProviderCredential {
   prefix?: string
   headers?: Record<string, unknown>
   models?: ProviderModel[]
-  'excluded-models'?: string[]
+  'excluded-models'?: string[] | null
   'request-retry'?: number | null
   'request-scoped-errors'?: Array<Record<string, unknown>> | null
   'disable-cooling'?: boolean | null
