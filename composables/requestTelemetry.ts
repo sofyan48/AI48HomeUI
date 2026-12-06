@@ -1,3 +1,5 @@
+import { requestTokenCounts } from './requestTokenCounts'
+
 export const requestRanges = ['4h', '12h', '24h', 'today', 'yesterday', '7d', '30d', '90d']
 export const requestSorts = ['timestamp_desc', 'timestamp_asc', 'tokens_desc', 'tokens_asc', 'latency_desc', 'latency_asc', 'cost_desc', 'cost_asc', 'failed_first']
 export const usageRanges = ['today', 'yesterday', '7d', '30d', 'month', 'all']
@@ -19,9 +21,10 @@ export function toolUsageEntries(usage: Record<string, unknown> = {}) {
     })
 }
 
-export function requestCacheRate(event: any) {
-  const input = Number(event?.tokens?.input_tokens) || 0
-  const cached = Number(event?.tokens?.cache_read_tokens ?? event?.tokens?.cached_tokens) || 0
+export function requestCacheRate(event: Parameters<typeof requestTokenCounts>[0]) {
+  const tokens = requestTokenCounts(event)
+  const input = Number(tokens.input_tokens) || 0
+  const cached = Number(tokens.cache_read_tokens ?? tokens.cached_tokens) || 0
   return input > 0 && cached > 0 ? `${Math.round(Math.min(1, cached / input) * 100)}%` : ''
 }
 
