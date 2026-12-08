@@ -4,7 +4,7 @@ import { useWorkspaceState } from '~/composables/useWorkspaceState'
 import type { AccountShared, AccountCredential, ResetCreditAttempt } from './types'
 import type { useAccountQuota } from './useAccountQuota'
 
-// Codex reset-credit consumption from the Quota tab, with an idempotency key kept per credential.
+// Codex reset-credit and Claude limit-reset consumption from the Quota tab, with an idempotency key kept per credential.
 export function useResetCredit(ctx: AccountShared & ReturnType<typeof useAccountQuota>) {
   const { t, fetchAPI, supports, toast, message, detailsTarget, accountQuotaDetail, accountQuotaLoading, collectAccountQuota, refreshAccountQuota } = ctx
   const resetCreditOpen = ref(false)
@@ -16,8 +16,11 @@ export function useResetCredit(ctx: AccountShared & ReturnType<typeof useAccount
   const resetCreditNotice = ref('')
   const resetCreditNoticeColor = ref('success')
   const resetCreditNoticeCredential = ref('')
-  const resetCreditSupported = computed(() => supports('codex_reset_credit_consume', false) &&
-    String(accountQuotaDetail.value?.credential?.provider || detailsTarget.value?.provider || '').toLowerCase() === 'codex')
+  const resetCreditProvider = computed(() => String(accountQuotaDetail.value?.credential?.provider || detailsTarget.value?.provider || '').toLowerCase())
+  const resetCreditSupported = computed(() => (resetCreditProvider.value === 'codex' && supports('codex_reset_credit_consume', false)) ||
+    (resetCreditProvider.value === 'claude' && supports('claude_reset_credit_consume', false)))
+  // Claude-specific labels; Codex keeps its original copy.
+  const resetCreditLabel = (key: string) => resetCreditProvider.value === 'claude' ? `${key}Claude` : key
   const canResetCredit = computed(() => resetCreditSupported.value &&
     Number(accountQuotaDetail.value?.reset_credits?.available_count) > 0)
   const resetCreditDisabledReason = computed(() => {
@@ -57,14 +60,14 @@ export function useResetCredit(ctx: AccountShared & ReturnType<typeof useAccount
       resetCreditOpen.value = false
       resetCreditNoticeCredential.value = id
       resetCreditNoticeColor.value = 'success'
-      resetCreditNotice.value = result?.outcome === 'alreadyRedeemed' ? t('cred.resetModal.alreadyRedeemed') : t('cred.resetModal.accepted')
+      resetCreditNotice.value = result?.outcome === 'alreadyRedeemed' ? t('cred.resetModal.alreadyRedeemed') : t(resetCreditLabel('cred.resetModal.accepted'))
       toast.add({ title: t('cred.resetModal.completed'), description: resetCreditNotice.value, color: 'success' })
       if (detailsTarget.value?.id === id) accountQuotaDetail.value = null
       await collectAccountQuota()
       if (detailsTarget.value?.id === id) await refreshAccountQuota()
     } catch (error) {
       resetCreditError.value = resetCreditAttempt.value
-        ? t('cred.resetModal.mayHaveConsumed', { error: message(error) })
+        ? t(resetCreditLabel('cred.resetModal.mayHaveConsumed'), { error: message(error) })
         : message(error)
     } finally { resetCreditSubmitting.value = false }
   }
@@ -72,6 +75,6 @@ export function useResetCredit(ctx: AccountShared & ReturnType<typeof useAccount
   return {
     resetCreditOpen, resetCreditTarget, resetCreditAttempts, resetCreditSubmitting, resetCreditError, resetCreditNotice,
     resetCreditNoticeColor, resetCreditNoticeCredential, resetCreditSupported, canResetCredit, resetCreditDisabledReason,
-    canConfirmResetCredit, openResetCredit, handleResetCreditOpen, redeemResetCredit
+    canConfirmResetCredit, openResetCredit, handleResetCreditOpen, redeemResetCredit, resetCreditProvider, resetCreditLabel
   }
 }

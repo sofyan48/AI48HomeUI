@@ -321,8 +321,9 @@ export default defineAdminMessages({
   'cred.quotaTab.unknownProvider': 'Unknown provider',
   'cred.quotaTab.sharedUsage': 'Shared product usage',
   'cred.quotaTab.resetCredits': 'Reset credits: {count} available',
-  'cred.quotaTab.claudeNote': 'Remaining resets in active grants, not guaranteed redemption eligibility. Home observes Claude grants only; it cannot consume them. Individual credit expiry details are not provided.',
+  'cred.quotaTab.claudeNote': 'Remaining resets in active grants, not guaranteed redemption eligibility. Claude may refuse a reset when the account is not currently limited or is in cooldown. Individual credit expiry details are not provided.',
   'cred.quotaTab.resetCodex': 'Reset Codex quota with one credit',
+  'cred.quotaTab.resetClaude': 'Reset Claude limits with one reset',
   'cred.quotaTab.waiting': 'Waiting for a newer settled quota collection result…',
   'cred.quotaTab.tracking': 'Collection is tracked for up to 30 polls; Home may continue after tracking ends.',
   'cred.quotaTab.collectNow': 'Collect now',
@@ -368,6 +369,7 @@ export default defineAdminMessages({
 
   // Reset credit modal
   'cred.resetModal.title': 'Reset Codex quota',
+  'cred.resetModal.titleClaude': 'Reset Claude limits',
   'cred.resetModal.description': 'Confirm the credit redemption for this credential.',
   'cred.resetModal.alertTitle': 'This consumes one reset credit',
   'cred.resetModal.alert': 'Resetting {name} uses one available credit. This action cannot be undone.',
@@ -375,8 +377,10 @@ export default defineAdminMessages({
   'cred.resetModal.consume': 'Consume one credit',
   'cred.resetModal.alreadyRedeemed': 'This reset credit was already redeemed.',
   'cred.resetModal.accepted': 'Codex accepted the reset. Recollecting quota in the background.',
+  'cred.resetModal.acceptedClaude': 'Claude accepted the reset. Recollecting quota in the background.',
   'cred.resetModal.completed': 'Reset credit request completed',
   'cred.resetModal.mayHaveConsumed': '{error}. The request may have consumed a credit. Check Codex quota before trying again; this session will not submit a second reset for this credential.',
+  'cred.resetModal.mayHaveConsumedClaude': '{error}. The request may have used a reset. Check Claude quota before trying again; this session will not submit a second reset for this credential.',
 
   // Connectivity modal
   'cred.conn.title': 'Test credential connectivity',
@@ -758,8 +762,9 @@ export default defineAdminMessages({
   'cred.quotaTab.unknownProvider': 'Provider tidak diketahui',
   'cred.quotaTab.sharedUsage': 'Penggunaan produk bersama',
   'cred.quotaTab.resetCredits': 'Kredit reset: {count} tersedia',
-  'cred.quotaTab.claudeNote': 'Sisa reset dalam grant aktif, bukan jaminan kelayakan penukaran. Home hanya mengamati grant Claude; Home tidak dapat menggunakannya. Detail kedaluwarsa per kredit tidak disediakan.',
+  'cred.quotaTab.claudeNote': 'Sisa reset dalam grant aktif, bukan jaminan kelayakan penukaran. Claude dapat menolak reset jika akun sedang tidak terkena limit atau masih cooldown. Detail kedaluwarsa per kredit tidak disediakan.',
   'cred.quotaTab.resetCodex': 'Reset kuota Codex dengan satu kredit',
+  'cred.quotaTab.resetClaude': 'Reset limit Claude dengan satu reset',
   'cred.quotaTab.waiting': 'Menunggu hasil pengumpulan kuota yang lebih baru…',
   'cred.quotaTab.tracking': 'Pengumpulan dipantau hingga 30 kali polling; Home dapat terus berjalan setelah pemantauan berakhir.',
   'cred.quotaTab.collectNow': 'Kumpulkan sekarang',
@@ -804,6 +809,7 @@ export default defineAdminMessages({
   'cred.danger.delete': 'Hapus credential',
 
   'cred.resetModal.title': 'Reset kuota Codex',
+  'cred.resetModal.titleClaude': 'Reset limit Claude',
   'cred.resetModal.description': 'Konfirmasi penukaran kredit untuk credential ini.',
   'cred.resetModal.alertTitle': 'Ini menggunakan satu kredit reset',
   'cred.resetModal.alert': 'Reset {name} menggunakan satu kredit yang tersedia. Tindakan ini tidak dapat dibatalkan.',
@@ -811,8 +817,10 @@ export default defineAdminMessages({
   'cred.resetModal.consume': 'Gunakan satu kredit',
   'cred.resetModal.alreadyRedeemed': 'Kredit reset ini sudah ditukarkan.',
   'cred.resetModal.accepted': 'Codex menerima reset. Mengumpulkan ulang kuota di latar belakang.',
+  'cred.resetModal.acceptedClaude': 'Claude menerima reset. Mengumpulkan ulang kuota di latar belakang.',
   'cred.resetModal.completed': 'Request kredit reset selesai',
   'cred.resetModal.mayHaveConsumed': '{error}. Request ini mungkin sudah menggunakan kredit. Periksa kuota Codex sebelum mencoba lagi; sesi ini tidak akan mengirim reset kedua untuk credential ini.',
+  'cred.resetModal.mayHaveConsumedClaude': '{error}. Request ini mungkin sudah menggunakan reset. Periksa kuota Claude sebelum mencoba lagi; sesi ini tidak akan mengirim reset kedua untuk credential ini.',
 
   'cred.conn.title': 'Uji konektivitas credential',
   'cred.conn.description': 'Home mengirim request GET menggunakan credential terpilih untuk pemilihan proxy dan penggantian $TOKEN$.',
