@@ -1,5 +1,5 @@
 <template>
-  <AppModal v-model:open="resetCreditOpen" :dismissible="false" :title="t('cred.resetModal.title')" :description="t('cred.resetModal.description')" @update:open="handleResetCreditOpen">
+  <AppModal v-model:open="resetCreditOpen" :dismissible="false" :title="t(resetCreditLabel('cred.resetModal.title'))" :description="t('cred.resetModal.description')" @update:open="handleResetCreditOpen">
     <template #body>
       <div class="space-y-4">
         <PortalAlert color="info" variant="subtle" :title="t('cred.resetModal.alertTitle')" :description="t('cred.resetModal.alert', { name: resetCreditTarget?.label || resetCreditTarget?.name || resetCreditTarget?.id || t('cred.resetModal.thisCredential') })" />
@@ -16,6 +16,6 @@ import { useUpstreamAccounts } from '~/composables/upstream-accounts/useUpstream
 
 const {
   t, resetCreditOpen, handleResetCreditOpen, resetCreditTarget, resetCreditError, resetCreditSubmitting,
-  canConfirmResetCredit, redeemResetCredit
+  canConfirmResetCredit, redeemResetCredit, resetCreditLabel
 } = useUpstreamAccounts()
 </script>
