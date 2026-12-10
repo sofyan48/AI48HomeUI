@@ -10,6 +10,7 @@ import type { BillingSection, BillingRangeFilters, BillingCharge, BillingBalance
 import { useApi, useAdminI18n, useRoute } from '#imports'
 import { useAdminToast } from '~/composables/admin-feedback/useAdminToast'
 import { useBillingPresentation } from '~/composables/billing/useBillingPresentation'
+import { billingRouteSection } from './routeSection'
 import { billingTierChoices, billingTierLabel } from './priceEvidence'
 import { useOrganizationScope } from '~/composables/organizations/useOrganizationScope'
 import { applyOrganizationScope, organizationScopeFromQuery } from '~/composables/organizations/organizationScope'
@@ -57,8 +58,7 @@ const sections = computed(() => [
   { label: t('billing.section.prices'), value: 'prices', icon: 'i-tabler-tag' }
 ])
 const route = useRoute()
-const linkedSection = String(route.query.section || '')
-const activeSection = ref<BillingSection>(linkedSection === 'charges' || linkedSection === 'balances' ? linkedSection : 'overview')
+const activeSection = ref<BillingSection>(billingRouteSection(route.query.section))
 const pageError = useWorkspaceState('admin:billing:pageError', () => (''))
 const overview = useWorkspaceState<BillingOverviewResponse | null>('admin:billing:overview', () => (null))
 const chargesResponse = useWorkspaceState<BillingListResponse<BillingCharge> | null>('admin:billing:chargesResponse', () => (null))
