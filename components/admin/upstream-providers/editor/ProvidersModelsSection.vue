@@ -26,6 +26,9 @@
             <AdminField :label="t('upstream.providers.thinkingLevels')" :hint="t('upstream.providers.thinkingLevelsHint')" class="sm:col-span-2">
               <AdminInput :model-value="(model.thinking.levels || []).join(', ')" class="w-full" @update:model-value="model.thinking.levels = splitModelList($event)" />
             </AdminField>
+            <AdminField :label="t('upstream.providers.thinkingModes')" :hint="t('upstream.providers.thinkingModesHint')" class="sm:col-span-2">
+              <AdminInput :model-value="(model.thinking.modes || []).join(', ')" class="w-full" @update:model-value="model.thinking.modes = normalizeThinkingModes($event)" />
+            </AdminField>
           </div>
           <template v-if="isCompat">
             <AdminCheckbox v-model="model.image" :label="t('upstream.providers.imageModel')" />
@@ -42,6 +45,7 @@
 </template>
 
 <script setup>
+import { normalizeThinkingModes } from '~/composables/upstream-providers/thinkingModes'
 import AdminField from '~/components/admin/general/controls/AdminField.vue'
 import AdminInputMenu from '~/components/admin/general/controls/AdminInputMenu.vue'
 import AdminInput from '~/components/admin/general/controls/AdminInput.vue'

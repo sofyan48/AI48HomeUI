@@ -189,6 +189,8 @@ export default {
   'upstream.providers.allowZero': 'Разрешить нулевой бюджет',
   'upstream.providers.allowDynamic': 'Разрешить динамический бюджет',
   'upstream.providers.thinkingLevels': 'Уровни рассуждений',
+  'upstream.providers.thinkingModes': 'Режимы рассуждений',
+  'upstream.providers.thinkingModesHint': 'Режимы через запятую (например ultra, persistent), независимо от уровней и бюджета. Требуется поддержка Home; старые серверы могут игнорировать поле.',
   'upstream.providers.thinkingLevelsHint': 'Через запятую; уровни заменяют рассуждения на основе бюджета. none разрешает нулевой бюджет; auto — динамический.',
   'upstream.providers.imageModel': 'Модель изображений',
   'upstream.providers.maxCompletionTokens': 'Отправлять max_completion_tokens вместо max_tokens',

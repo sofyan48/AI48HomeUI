@@ -189,6 +189,8 @@ export default {
   'upstream.providers.allowZero': '允许零预算',
   'upstream.providers.allowDynamic': '允许动态预算',
   'upstream.providers.thinkingLevels': '思考级别',
+  'upstream.providers.thinkingModes': '思考模式',
+  'upstream.providers.thinkingModesHint': '逗号分隔的模式（如 ultra、persistent），独立于级别和预算。需要 Home 支持；旧服务器可能忽略此字段。',
   'upstream.providers.thinkingLevelsHint': '以逗号分隔；级别将替代基于预算的推理。none 允许零预算；auto 允许动态预算。',
   'upstream.providers.imageModel': '图像模型',
   'upstream.providers.maxCompletionTokens': '发送 max_completion_tokens 而非 max_tokens',
