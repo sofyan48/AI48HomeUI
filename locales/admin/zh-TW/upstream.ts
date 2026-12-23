@@ -189,6 +189,8 @@ export default {
   'upstream.providers.allowZero': '允許零預算',
   'upstream.providers.allowDynamic': '允許動態預算',
   'upstream.providers.thinkingLevels': '思考等級',
+  'upstream.providers.thinkingModes': '思考模式',
+  'upstream.providers.thinkingModesHint': '以逗號分隔模式（如 ultra、persistent），獨立於等級和預算。需要 Home 支援；舊伺服器可能忽略此欄位。',
   'upstream.providers.thinkingLevelsHint': '以逗號分隔；等級會取代以預算為基礎的推理。none 允許零預算；auto 允許動態預算。',
   'upstream.providers.imageModel': '圖像模型',
   'upstream.providers.maxCompletionTokens': '傳送 max_completion_tokens 而非 max_tokens',

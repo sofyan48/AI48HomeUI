@@ -36,7 +36,7 @@ export interface ProviderModel {
   'max-context-length'?: NumericInput
   'input-modalities'?: string[]
   'output-modalities'?: string[]
-  thinking?: { [field: string]: unknown; min?: NumericInput; max?: NumericInput }
+  thinking?: { [field: string]: unknown; min?: NumericInput; max?: NumericInput; levels?: string[]; modes?: string[] }
 }
 
 // Retain unexposed API fields when editing and regrouping credentials.
