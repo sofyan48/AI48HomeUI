@@ -284,6 +284,7 @@ const requiresOverwrite = computed(() => (preview.value?.rows || []).some((row: 
 async function previewPrices(updates = false, preferredSelection?: string[]) {
   if (busy.value || pendingApply.value || importUnavailable.value) return
   const priorSelection = preferredSelection ?? (preview.value ? [...selected.value] : undefined)
+  const priorRows = preview.value?.rows || []
   loading.value = true
   error.value = ''
   invalidatePreview()
@@ -314,7 +315,7 @@ async function previewPrices(updates = false, preferredSelection?: string[]) {
     })
     if (disposed || session !== sessionVersion || controller.signal.aborted || version !== inputVersion) return
     preview.value = result
-    selected.value = resolveImportSelection(result.rows || [], priorSelection, selectable)
+    selected.value = resolveImportSelection(result.rows || [], priorSelection, selectable, priorRows)
     confirmOverwrite.value = false
   } catch (cause: any) {
     if (!disposed && session === sessionVersion && !controller.signal.aborted && version === inputVersion) {
