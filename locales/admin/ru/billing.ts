@@ -233,6 +233,7 @@ export default {
   'billing.snapshot.outputPerMillion': 'Выход / млн',
   'billing.snapshot.cacheReadPerMillion': 'Чтение кэша / млн',
   'billing.snapshot.cacheWritePerMillion': 'Запись кэша / млн',
+  'billing.snapshot.noSeparateCacheWriteRate': 'Без отдельного тарифа',
   'billing.snapshot.requestPrice': 'Цена / запрос',
   'billing.error.candidatesAll': 'Не удалось загрузить доступные или статические кандидаты моделей.',
   'billing.error.candidatesSome': 'Не удалось загрузить часть кандидатов моделей.',

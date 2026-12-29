@@ -233,6 +233,7 @@ export default {
   'billing.snapshot.outputPerMillion': '输出 / 百万',
   'billing.snapshot.cacheReadPerMillion': '缓存读取 / 百万',
   'billing.snapshot.cacheWritePerMillion': '缓存写入 / 百万',
+  'billing.snapshot.noSeparateCacheWriteRate': '无独立费率',
   'billing.snapshot.requestPrice': '价格 / 请求',
   'billing.error.candidatesAll': '无法加载可用或静态模型候选。',
   'billing.error.candidatesSome': '部分模型候选无法加载。',

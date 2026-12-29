@@ -55,7 +55,7 @@ const snapshotDetailItems = computed(() => {
     ['cache_read_price_per_million', t('billing.snapshot.cacheReadPerMillion')], ['cache_write_price_per_million', t('billing.snapshot.cacheWritePerMillion')],
     ['request_price', t('billing.snapshot.requestPrice')]
   ]
-  return fields.filter(([key]) => record[key] != null && (key !== 'min_input_tokens' || Boolean(record.matched_service_tier))).map(([key, label]) => ({ label, value: typeof record[key] === 'boolean' ? (record[key] ? t('common.yes') : t('common.no')) : String(record[key]) }))
+  return fields.filter(([key]) => record[key] != null && (key !== 'min_input_tokens' || Boolean(record.matched_service_tier))).map(([key, label]) => ({ label, value: key === 'cache_write_price_per_million' && record[key] === 0 ? t('billing.snapshot.noSeparateCacheWriteRate') : typeof record[key] === 'boolean' ? (record[key] ? t('common.yes') : t('common.no')) : String(record[key]) }))
 })
 const chargeDetailItems = computed(() => selectedCharge.value ? [
   { label: t('billing.detail.chargeId'), value: selectedCharge.value.id || '—', mono: true },
