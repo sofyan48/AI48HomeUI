@@ -233,6 +233,7 @@ export default {
   'billing.snapshot.outputPerMillion': '輸出 / 百萬',
   'billing.snapshot.cacheReadPerMillion': '快取讀取 / 百萬',
   'billing.snapshot.cacheWritePerMillion': '快取寫入 / 百萬',
+  'billing.snapshot.noSeparateCacheWriteRate': '無獨立費率',
   'billing.snapshot.requestPrice': '價格 / 請求',
   'billing.error.candidatesAll': '無法載入可用或靜態模型候選項目。',
   'billing.error.candidatesSome': '部分模型候選項目無法載入。',
